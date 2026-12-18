@@ -169,5 +169,3 @@ The checkout uses a **demo payment gateway** — it validates card/UPI fields an
 ## 🖼 Product images
 
 All catalogue images are real photographs served from `images.unsplash.com` with stable photo IDs — no random placeholders or generated images. The image URLs are stored in the database (and in `supabase/seed.sql`), so products can be edited to use any real CDN URL from the admin panel.
-#   a m a z o n  
- 
