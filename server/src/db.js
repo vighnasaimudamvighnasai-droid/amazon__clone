@@ -14,7 +14,10 @@ const bcrypt = require('bcryptjs');
 const { createClient } = require('@supabase/supabase-js');
 const { categories, buildProducts, buildUsers } = require('./seed');
 
-const DB_FILE = path.join(__dirname, '..', 'data', 'db.json');
+// Vercel's filesystem is read-only except /tmp.
+const DB_FILE = process.env.VERCEL
+  ? path.join(require('os').tmpdir(), 'shopzone-db.json')
+  : path.join(__dirname, '..', 'data', 'db.json');
 // The data folder is gitignored, so it may not exist on a fresh checkout.
 fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
 const hasSupabase = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY);
