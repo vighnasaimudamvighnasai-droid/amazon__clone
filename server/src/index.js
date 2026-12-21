@@ -36,7 +36,9 @@ app.use((error, req, res, next) => {
   res.status(error.status || 500).json({ error: error.message || 'Something went wrong. Please try again.' });
 });
 
-app.listen(PORT, () => {
+module.exports = app;
+
+if (require.main === module) app.listen(PORT, () => {
   console.log(`\n🛒 ShopZone API running at http://localhost:${PORT}`);
   console.log(`   Database mode: ${db.isSupabase ? 'Supabase ☁️' : 'Local JSON (set SUPABASE_URL to connect Supabase)'}`);
   console.log('   Demo accounts: admin@shop.com / admin123  |  user@shop.com / user123\n');
